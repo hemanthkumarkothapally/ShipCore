@@ -1,0 +1,51 @@
+<core:FragmentDefinition
+  xmlns="sap.m"
+  xmlns:core="sap.ui.core"
+  xmlns:layout="sap.ui.layout">
+  <Dialog
+    id="idShippingChargestDialog"
+    contentWidth="500px"
+    class="sapUiResponsiveContentPadding"
+    draggable="false"
+    title="Shipping Charges">
+    
+      <!-- Header row with tracking and carrier -->
+      <HBox justifyContent="Start" alignItems="Center" width="100%" >
+<Text text="{= 'Tracking: ' + ${loginModel>/selectedData/HeaderInfo/XTRACKINGNO}}" wrapping="false" class="sapUiSmallMarginEnd"/>
+                <ToolbarSeparator ></ToolbarSeparator>
+                            <GenericTag text="{loginModel>/selectedData/CarrierDetails/Carrier}" status="{
+            path: 'loginModel>/selectedData/CarrierDetails/Carrier',
+            formatter: '.Formatter.formatCarrierStatus'
+        }" press="onGenericTagPress" class="sapUiSmallMarginBegin"/>
+      </HBox>
+
+      <!-- Table -->
+      <Table id="idChargesTable" class="tableclass" inset="false" width="100%" growing="false" items="{loginModel>/selectedData/shippingCharges}">
+
+        <columns>
+          <Column>
+            <Text text="Description"/>
+          </Column>
+          <Column>
+            <Text text="Amount"/>
+          </Column>
+          </columns>
+
+        <items>
+          <ColumnListItem>
+            <cells>
+              <Text text="{loginModel>description}" wrapping="false" />
+              <HBox justifyContent="Start">
+              <core:Icon src="sap-icon://lead" color="green"></core:Icon>
+                            <Text text="{loginModel>amount}" wrapping="false" />
+
+                 </HBox>
+            </cells>
+          </ColumnListItem>
+        </items>
+      </Table>
+    <endButton>
+    <Button text="Close" press="onCloseShippingChargesPress"></Button>
+    </endButton>
+  </Dialog>
+</core:FragmentDefinition>

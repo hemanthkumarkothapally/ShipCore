@@ -1,0 +1,890 @@
+<mvc:View controllerName="shipcorepro.controller.FreightSubcontracting"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns:t="sap.ui.table"
+    xmlns:app="http://schemas.sap.com/sapui5/extension/sap.ui.core.CustomData/1"
+    xmlns:f="sap.f"
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+    xmlns:columnmenu="sap.m.table.columnmenu"
+    xmlns:fb="sap.ui.comp.filterbar"
+    xmlns:sap.ui.fl="sap.ui.fl"
+    xmlns:sap.ui.dt="sap.ui.dt"
+    xmlns:vm="sap.ui.fl.variants"
+    xmlns:p13n="sap.m.p13n">
+    <f:DynamicPage id="page" preserveHeaderStateOnScroll="true" showFooter="true"  fitContent="true">
+        <f:title>
+            <f:DynamicPageTitle>
+                <f:heading>
+                    <HBox alignItems="Center" renderType="Bare">
+                        <items>
+                            <core:Icon src="sap-icon://shipping-status" size="1.2rem" color="blue" />
+                            <Title text="Freight Subcontracting" level="H6" class="sapUiSmallMarginBegin"/>
+                        </items>
+                    </HBox>
+                </f:heading>
+            </f:DynamicPageTitle>
+        </f:title>
+
+        <f:header>
+            <f:DynamicPageHeader>
+                <f:content>
+                    <fb:FilterBar id="filterbar" persistencyKey="myPersKey" useToolbar="false" search=".onSearch" filterChange=".onFilterChange" afterVariantLoad=".onAfterVariantLoad">
+                        <fb:filterGroupItems>
+
+                            <fb:FilterGroupItem name="id" label="Id" groupName="Group1" visibleInFilterBar="false">
+                                <fb:control>
+                                    <Input/>
+                                </fb:control>
+                            </fb:FilterGroupItem>
+
+                            <fb:FilterGroupItem name="details/HeaderInfo/DocumentNumber" label="Document#" groupName="Group1" visibleInFilterBar="true">
+                                <fb:control>
+                                    <Input/>
+                                </fb:control>
+                            </fb:FilterGroupItem>
+
+                            <fb:FilterGroupItem name="details/HeaderInfo/ShipDate" label="Date" groupName="Group1" visibleInFilterBar="false">
+                                <fb:control>
+                                    <Input/>
+                                </fb:control>
+                            </fb:FilterGroupItem>
+
+                            <fb:FilterGroupItem name="details/HeaderInfo/ERP" label="Erp" groupName="Group1" visibleInFilterBar="false">
+                                <fb:control>
+                                    <Input/>
+                                </fb:control>
+                            </fb:FilterGroupItem>
+
+                            <fb:FilterGroupItem name="details/HeaderInfo/XTRACKINGNO" label="Tracking#" groupName="Group1" visibleInFilterBar="false">
+                                <fb:control>
+                                    <Input/>
+                                </fb:control>
+                            </fb:FilterGroupItem>
+
+                            <fb:FilterGroupItem name="details/ShipTo/COMPANY" label="ShipTo Company" groupName="Group1" visibleInFilterBar="false">
+                                <fb:control>
+                                    <Input/>
+                                </fb:control>
+                            </fb:FilterGroupItem>
+
+                            <fb:FilterGroupItem name="details/Shipper/COUNTRY" label="Shipper Country" groupName="Group1" visibleInFilterBar="false">
+                                <fb:control>
+                                    <Input/>
+                                </fb:control>
+                            </fb:FilterGroupItem>
+
+                            <fb:FilterGroupItem name="details/CarrierDetails/Carrier" label="Carrier" groupName="Group1" visibleInFilterBar="false">
+                                <fb:control>
+                                    <Input/>
+                                </fb:control>
+                            </fb:FilterGroupItem>
+
+                            <fb:FilterGroupItem name="details/CarrierDetails/ServiceName" label="Service Name" groupName="Group1" visibleInFilterBar="false">
+                                <fb:control>
+                                    <Input/>
+                                </fb:control>
+                            </fb:FilterGroupItem>
+
+                            <fb:FilterGroupItem name="details/CarrierDetails/ShippingAccount" label="Shipping Account" groupName="Group1" visibleInFilterBar="false">
+                                <fb:control>
+                                    <Input/>
+                                </fb:control>
+                            </fb:FilterGroupItem>
+
+                            <fb:FilterGroupItem name="details/TrackingStatus" label="Tracking Status" groupName="Group1" visibleInFilterBar="false">
+                                <fb:control>
+                                    <Input/>
+                                </fb:control>
+                            </fb:FilterGroupItem>
+
+                            <fb:FilterGroupItem name="details/status" label="Status" groupName="Group1" visibleInFilterBar="false">
+                                <fb:control>
+                                    <Input/>
+                                </fb:control>
+                            </fb:FilterGroupItem>
+
+                            <fb:FilterGroupItem name="details/HeaderInfo/FeederSystem" label="Feeder System" groupName="Group1" visibleInFilterBar="false">
+                                <fb:control>
+                                    <Input/>
+                                </fb:control>
+                            </fb:FilterGroupItem>
+
+                            <fb:FilterGroupItem name="details/HeaderInfo/orderingPartyLbnId" label="Ordering Party" groupName="Group1" visibleInFilterBar="false">
+                                <fb:control>
+                                    <Input/>
+                                </fb:control>
+                            </fb:FilterGroupItem>
+
+                            <fb:FilterGroupItem name="details/HeaderInfo/purchasingParty" label="Purchasing Party" groupName="Group1" visibleInFilterBar="false">
+                                <fb:control>
+                                    <Input/>
+                                </fb:control>
+                            </fb:FilterGroupItem>
+
+                            <fb:FilterGroupItem name="details/HeaderInfo/billFromParty" label="Bill From Party" groupName="Group1" visibleInFilterBar="false">
+                                <fb:control>
+                                    <Input/>
+                                </fb:control>
+                            </fb:FilterGroupItem>
+
+                            <fb:FilterGroupItem name="details/HeaderInfo/senderSystemId" label="Sender System Id" groupName="Group1" visibleInFilterBar="false">
+                                <fb:control>
+                                    <Input/>
+                                </fb:control>
+                            </fb:FilterGroupItem>
+
+                            <fb:FilterGroupItem name="details/Shipper/COMPANY" label="Shipper Company" groupName="Group1" visibleInFilterBar="false">
+                                <fb:control>
+                                    <Input/>
+                                </fb:control>
+                            </fb:FilterGroupItem>
+
+                            <fb:FilterGroupItem name="details/Shipper/CONTACT" label="Shipper Contact" groupName="Group1" visibleInFilterBar="false">
+                                <fb:control>
+                                    <Input/>
+                                </fb:control>
+                            </fb:FilterGroupItem>
+
+                            <fb:FilterGroupItem name="details/Shipper/ADDRESS_LINE1" label="Shipper Address_line1" groupName="Group1" visibleInFilterBar="false">
+                                <fb:control>
+                                    <Input/>
+                                </fb:control>
+                            </fb:FilterGroupItem>
+
+                            <fb:FilterGroupItem name="details/Shipper/ADDRESS_LINE2" label="Shipper Address_line2" groupName="Group1" visibleInFilterBar="false">
+                                <fb:control>
+                                    <Input/>
+                                </fb:control>
+                            </fb:FilterGroupItem>
+
+                            <fb:FilterGroupItem name="details/Shipper/CITY" label="Shipper City" groupName="Group1" visibleInFilterBar="false">
+                                <fb:control>
+                                    <Input/>
+                                </fb:control>
+                            </fb:FilterGroupItem>
+
+                            <fb:FilterGroupItem name="details/Shipper/STATE" label="Shipper State" groupName="Group1" visibleInFilterBar="false">
+                                <fb:control>
+                                    <Input/>
+                                </fb:control>
+                            </fb:FilterGroupItem>
+
+                            <fb:FilterGroupItem name="details/Shipper/ZIPCODE" label="Shipper Zipcode" groupName="Group1" visibleInFilterBar="false">
+                                <fb:control>
+                                    <Input/>
+                                </fb:control>
+                            </fb:FilterGroupItem>
+
+                            <fb:FilterGroupItem name="details/Shipper/PHONE" label="Shipper Phone" groupName="Group1" visibleInFilterBar="false">
+                                <fb:control>
+                                    <Input/>
+                                </fb:control>
+                            </fb:FilterGroupItem>
+
+                            <fb:FilterGroupItem name="details/Shipper/EMAIL" label="Shipper Email" groupName="Group1" visibleInFilterBar="false">
+                                <fb:control>
+                                    <Input/>
+                                </fb:control>
+                            </fb:FilterGroupItem>
+
+                            <fb:FilterGroupItem name="details/ShipTo/CONTACT" label="ShipTo Contact" groupName="Group1" visibleInFilterBar="false">
+                                <fb:control>
+                                    <Input/>
+                                </fb:control>
+                            </fb:FilterGroupItem>
+
+                            <fb:FilterGroupItem name="details/ShipTo/ADDRESS_LINE1" label="ShipTo Address_line1" groupName="Group1" visibleInFilterBar="false">
+                                <fb:control>
+                                    <Input/>
+                                </fb:control>
+                            </fb:FilterGroupItem>
+
+                            <fb:FilterGroupItem name="details/ShipTo/ADDRESS_LINE2" label="ShipTo Address_line2" groupName="Group1" visibleInFilterBar="false">
+                                <fb:control>
+                                    <Input/>
+                                </fb:control>
+                            </fb:FilterGroupItem>
+
+                            <fb:FilterGroupItem name="details/ShipTo/CITY" label="ShipTo City" groupName="Group1" visibleInFilterBar="false">
+                                <fb:control>
+                                    <Input/>
+                                </fb:control>
+                            </fb:FilterGroupItem>
+
+                            <fb:FilterGroupItem name="details/ShipTo/STATE" label="ShipTo State" groupName="Group1" visibleInFilterBar="false">
+                                <fb:control>
+                                    <Input/>
+                                </fb:control>
+                            </fb:FilterGroupItem>
+
+                            <fb:FilterGroupItem name="details/ShipTo/ZIPCODE" label="ShipTo Zipcode" groupName="Group1" visibleInFilterBar="false">
+                                <fb:control>
+                                    <Input/>
+                                </fb:control>
+                            </fb:FilterGroupItem>
+
+                            <fb:FilterGroupItem name="details/ShipTo/COUNTRY" label="ShipTo Country" groupName="Group1" visibleInFilterBar="false">
+                                <fb:control>
+                                    <Input/>
+                                </fb:control>
+                            </fb:FilterGroupItem>
+
+                            <fb:FilterGroupItem name="details/HeaderInfo/carrierLbnId" label="Carrier Lbn Id" groupName="Group1" visibleInFilterBar="false">
+                                <fb:control>
+                                    <Input/>
+                                </fb:control>
+                            </fb:FilterGroupItem>
+
+                            <fb:FilterGroupItem name="details/ShipTo/PHONE" label="ShipTo Phone" groupName="Group1" visibleInFilterBar="false">
+                                <fb:control>
+                                    <Input/>
+                                </fb:control>
+                            </fb:FilterGroupItem>
+
+                            <fb:FilterGroupItem name="details/ShipTo/EMAIL" label="ShipTo Email" groupName="Group1" visibleInFilterBar="false">
+                                <fb:control>
+                                    <Input/>
+                                </fb:control>
+                            </fb:FilterGroupItem>
+
+                            <fb:FilterGroupItem name="details/ShipFrom/COMPANY" label="ShipFrom Company" groupName="Group1" visibleInFilterBar="false">
+                                <fb:control>
+                                    <Input/>
+                                </fb:control>
+                            </fb:FilterGroupItem>
+
+                            <fb:FilterGroupItem name="details/ShipFrom/CONTACT" label="ShipFrom Contact" groupName="Group1" visibleInFilterBar="false">
+                                <fb:control>
+                                    <Input/>
+                                </fb:control>
+                            </fb:FilterGroupItem>
+
+                            <fb:FilterGroupItem name="details/ShipFrom/ADDRESS_LINE1" label="ShipFrom Address_line1" groupName="Group1" visibleInFilterBar="false">
+                                <fb:control>
+                                    <Input/>
+                                </fb:control>
+                            </fb:FilterGroupItem>
+
+                            <fb:FilterGroupItem name="details/ShipFrom/ADDRESS_LINE2" label="ShipFrom Address_line2" groupName="Group1" visibleInFilterBar="false">
+                                <fb:control>
+                                    <Input/>
+                                </fb:control>
+                            </fb:FilterGroupItem>
+
+                            <fb:FilterGroupItem name="details/ShipFrom/CITY" label="ShipFrom City" groupName="Group1" visibleInFilterBar="false">
+                                <fb:control>
+                                    <Input/>
+                                </fb:control>
+                            </fb:FilterGroupItem>
+
+                            <fb:FilterGroupItem name="details/ShipFrom/STATE" label="ShipFrom State" groupName="Group1" visibleInFilterBar="false">
+                                <fb:control>
+                                    <Input/>
+                                </fb:control>
+                            </fb:FilterGroupItem>
+
+                            <fb:FilterGroupItem name="details/ShipFrom/ZIPCODE" label="ShipFrom Zipcode" groupName="Group1" visibleInFilterBar="false">
+                                <fb:control>
+                                    <Input/>
+                                </fb:control>
+                            </fb:FilterGroupItem>
+
+                            <fb:FilterGroupItem name="details/ShipFrom/COUNTRY" label="ShipFrom Country" groupName="Group1" visibleInFilterBar="false">
+                                <fb:control>
+                                    <Input/>
+                                </fb:control>
+                            </fb:FilterGroupItem>
+
+                            <fb:FilterGroupItem name="details/ShipFrom/PHONE" label="ShipFrom Phone" groupName="Group1" visibleInFilterBar="false">
+                                <fb:control>
+                                    <Input/>
+                                </fb:control>
+                            </fb:FilterGroupItem>
+
+                            <fb:FilterGroupItem name="details/ShipFrom/EMAIL" label="ShipFrom Email" groupName="Group1" visibleInFilterBar="false">
+                                <fb:control>
+                                    <Input/>
+                                </fb:control>
+                            </fb:FilterGroupItem>
+
+                            <fb:FilterGroupItem name="details/SoldTo/COMPANY" label="SoldTo Company" groupName="Group1" visibleInFilterBar="false">
+                                <fb:control>
+                                    <Input/>
+                                </fb:control>
+                            </fb:FilterGroupItem>
+
+                            <fb:FilterGroupItem name="details/SoldTo/CONTACT" label="SoldTo Contact" groupName="Group1" visibleInFilterBar="false">
+                                <fb:control>
+                                    <Input/>
+                                </fb:control>
+                            </fb:FilterGroupItem>
+
+                            <fb:FilterGroupItem name="details/SoldTo/ADDRESS_LINE1" label="SoldTo Address_line1" groupName="Group1" visibleInFilterBar="false">
+                                <fb:control>
+                                    <Input/>
+                                </fb:control>
+                            </fb:FilterGroupItem>
+
+                            <fb:FilterGroupItem name="details/SoldTo/ADDRESS_LINE2" label="SoldTo Address_line2" groupName="Group1" visibleInFilterBar="false">
+                                <fb:control>
+                                    <Input/>
+                                </fb:control>
+                            </fb:FilterGroupItem>
+
+                            <fb:FilterGroupItem name="details/SoldTo/CITY" label="SoldTo City" groupName="Group1" visibleInFilterBar="false">
+                                <fb:control>
+                                    <Input/>
+                                </fb:control>
+                            </fb:FilterGroupItem>
+
+                            <fb:FilterGroupItem name="details/SoldTo/STATE" label="SoldTo State" groupName="Group1" visibleInFilterBar="false">
+                                <fb:control>
+                                    <Input/>
+                                </fb:control>
+                            </fb:FilterGroupItem>
+
+                            <fb:FilterGroupItem name="details/SoldTo/ZIPCODE" label="SoldTo Zipcode" groupName="Group1" visibleInFilterBar="false">
+                                <fb:control>
+                                    <Input/>
+                                </fb:control>
+                            </fb:FilterGroupItem>
+
+                            <fb:FilterGroupItem name="details/SoldTo/COUNTRY" label="SoldTo Country" groupName="Group1" visibleInFilterBar="false">
+                                <fb:control>
+                                    <Input/>
+                                </fb:control>
+                            </fb:FilterGroupItem>
+
+                            <fb:FilterGroupItem name="details/SoldTo/PHONE" label="SoldTo Phone" groupName="Group1" visibleInFilterBar="false">
+                                <fb:control>
+                                    <Input/>
+                                </fb:control>
+                            </fb:FilterGroupItem>
+
+                            <fb:FilterGroupItem name="details/SoldTo/EMAIL" label="SoldTo Email" groupName="Group1" visibleInFilterBar="false">
+                                <fb:control>
+                                    <Input/>
+                                </fb:control>
+                            </fb:FilterGroupItem>
+
+                            <fb:FilterGroupItem name="details/Items" label="Items Count" groupName="Group1" visibleInFilterBar="false">
+                                <fb:control>
+                                    <Input/>
+                                </fb:control>
+                            </fb:FilterGroupItem>
+
+                            <fb:FilterGroupItem name="details/Packages" label="Packages Count" groupName="Group1" visibleInFilterBar="false">
+                                <fb:control>
+                                    <Input/>
+                                </fb:control>
+                            </fb:FilterGroupItem>
+
+                            <fb:FilterGroupItem name="details/InternationalDetails/ItemInfo" label="Int. Item Info" groupName="Group1" visibleInFilterBar="false">
+                                <fb:control>
+                                    <Input/>
+                                </fb:control>
+                            </fb:FilterGroupItem>
+
+                            <fb:FilterGroupItem name="details/CarrierDetails/PaymentType" label="Payment Type" groupName="Group1" visibleInFilterBar="false">
+                                <fb:control>
+                                    <Input/>
+                                </fb:control>
+                            </fb:FilterGroupItem>
+
+                            <fb:FilterGroupItem name="details/CarrierDetails/UserId" label="User Id" groupName="Group1" visibleInFilterBar="false">
+                                <fb:control>
+                                    <Input/>
+                                </fb:control>
+                            </fb:FilterGroupItem>
+
+                            <fb:FilterGroupItem name="details/CarrierDetails/Password" label="Password" groupName="Group1" visibleInFilterBar="false">
+                                <fb:control>
+                                    <Input/>
+                                </fb:control>
+                            </fb:FilterGroupItem>
+
+                            <fb:FilterGroupItem name="details/CarrierDetails/AccessKey" label="Access Key" groupName="Group1" visibleInFilterBar="false">
+                                <fb:control>
+                                    <Input/>
+                                </fb:control>
+                            </fb:FilterGroupItem>
+
+                            <fb:FilterGroupItem name="details/shippingCharges" label="Shipping Charges" groupName="Group1" visibleInFilterBar="false">
+                                <fb:control>
+                                    <Input/>
+                                </fb:control>
+                            </fb:FilterGroupItem>
+
+                            <fb:FilterGroupItem name="details/shippingDocuments/docName" label="Shipping Documents" groupName="Group1" visibleInFilterBar="false">
+                                <fb:control>
+                                    <Input/>
+                                </fb:control>
+                            </fb:FilterGroupItem>
+
+                        </fb:filterGroupItems>
+                    </fb:FilterBar>
+                </f:content>
+            </f:DynamicPageHeader>
+        </f:header>
+
+        <f:content>
+            <t:Table id="persoTable" class="persoTable" sap.ui.fl:flexibility="sap/m/flexibility/EngineFlex"  sort="onSort" columnResize="onColumnResize" columnMove="onColumnMove" rowMode="Auto" ariaLabelledBy="title" rows="{Subcontracting>/}">
+                <t:extension>
+                    <OverflowToolbar>
+                        <ToolbarSpacer/>
+                        
+                    <SearchField width="30%" class="sapUiSmallMargin" />
+                        <Button icon="sap-icon://action-settings" press="openPersoDialog"/>
+                    </OverflowToolbar>
+                </t:extension>
+                <t:dependents>
+                    <columnmenu:Menu id="menu" showTableSettingsButton="true" tableSettingsPressed="openPersoDialog">
+                    </columnmenu:Menu>
+                </t:dependents>
+                <t:noData>
+                    <IllustratedMessage enableVerticalResponsiveness="true"/>
+                </t:noData>
+                <t:columns >
+                    <t:Column app:p13nKey="Actions_col" headerMenu="menu" resizable="true" width="5rem" autoResizable="true">
+                        <Label text="Actions" />
+                        <t:template>
+                            <HBox alignContent="SpaceAround" alignItems="Center">
+                                <!-- <Button class="buttonClass" icon="sap-icon://show" type="Transparent" press="onShowPress"/> -->
+                                <core:Icon src="sap-icon://show" class="buttonClass" size="1rem" color="white" press="onShowPress"></core:Icon>
+                                <core:Icon src="sap-icon://lead" class="buttonClass2" size="1rem" color="white" press="onDollarPress" ></core:Icon>
+                                <!-- <Button icon="sap-icon://lead" class="buttonClass2" type="Transparent" press="onDollarPress"/> -->
+                            </HBox>
+                        </t:template>
+                    </t:Column>
+
+                    <t:Column app:p13nKey="Id_col" visible="false" sortProperty="id" headerMenu="menu" resizable="true" width="9rem" autoResizable="true">
+                        <Label text="Id" />
+                        <t:template>
+                            <Text class="textClass" text="{Subcontracting>id}"/>
+                        </t:template>
+                    </t:Column>
+
+                    <t:Column app:p13nKey="Document#_col" sortProperty="details/HeaderInfo/DocumentNumber" headerMenu="menu" resizable="true" width="10rem" autoResizable="true">
+                        <Label text="Document#" />
+                        <t:template>
+                            <Text class="textClass" text="{Subcontracting>details/HeaderInfo/DocumentNumber}"/>
+                        </t:template>
+                    </t:Column>
+
+                    <t:Column app:p13nKey="Date_col" sortProperty="details/HeaderInfo/ShipDate" headerMenu="menu" resizable="true" width="11rem" autoResizable="true">
+                        <Label text="Date" />
+                        <t:template>
+                            <Text class="textClass" text="{Subcontracting>details/HeaderInfo/ShipDate}"/>
+                        </t:template>
+                    </t:Column>
+
+                    <t:Column app:p13nKey="Erp_col" sortProperty="details/HeaderInfo/ERP" headerMenu="menu" resizable="true" width="6rem" autoResizable="true">
+                        <Label text="Erp" />
+                        <t:template>
+                            <Text class="textClass" text="{Subcontracting>details/HeaderInfo/ERP}"/>
+                        </t:template>
+                    </t:Column>
+
+                    <t:Column app:p13nKey="Tracking#_col" sortProperty="details/HeaderInfo/XTRACKINGNO" headerMenu="menu" resizable="true" width="11rem" autoResizable="true">
+                        <Label text="Tracking#" />
+                        <t:template>
+                            <Text class="textClass" text="{Subcontracting>details/HeaderInfo/XTRACKINGNO}"/>
+                        </t:template>
+                    </t:Column>
+
+                    <t:Column app:p13nKey="ShipTo_Company_col" sortProperty="details/ShipTo/COMPANY" headerMenu="menu" resizable="true" width="11rem" autoResizable="true">
+                        <Label text="ShipTo Company" />
+                        <t:template>
+                            <Text class="textClass" text="{Subcontracting>details/ShipTo/COMPANY}"/>
+                        </t:template>
+                    </t:Column>
+
+                    <t:Column app:p13nKey="Shipper_Country_col" sortProperty="details/Shipper/COUNTRY" headerMenu="menu" resizable="true" width="7rem" autoResizable="true">
+                        <Label text="Shipper Country" />
+                        <t:template>
+                            <Text class="textClass" text="{Subcontracting>details/Shipper/COUNTRY}"/>
+                        </t:template>
+                    </t:Column>
+
+                    <t:Column app:p13nKey="Carrier_col" sortProperty="details/CarrierDetails/Carrier" headerMenu="menu" resizable="true" width="5rem" autoResizable="true">
+                        <Label text="Carrier" />
+                        <t:template>
+                            <GenericTag text="{Subcontracting>details/CarrierDetails/Carrier}" status="{
+            path: 'Subcontracting>details/CarrierDetails/Carrier',
+            formatter: '.Formatter.formatCarrierStatus'
+        }" press="onGenericTagPress" design="StatusIconHidden"/>
+                        </t:template>
+                    </t:Column>
+
+                    <t:Column app:p13nKey="ServiceName_col" sortProperty="details/CarrierDetails/ServiceName" headerMenu="menu" resizable="true" width="10rem" autoResizable="true">
+                        <Label text="Service Name" />
+                        <t:template>
+                            <Text class="textClass" text="{Subcontracting>details/CarrierDetails/ServiceName}"/>
+                        </t:template>
+                    </t:Column>
+                    <t:Column app:p13nKey="ShippingAccount_col" sortProperty="details/CarrierDetails/ShippingAccount" headerMenu="menu" resizable="true" width="10rem" autoResizable="true">
+                        <Label text="Shipping Account" />
+                        <t:template>
+                            <Text class="textClass" text="{Subcontracting>details/CarrierDetails/ShippingAccount}"/>
+                        </t:template>
+                    </t:Column>
+                    <t:Column app:p13nKey="Status_col2" sortProperty="details/TrackingStatus" headerMenu="menu" resizable="true" width="9rem" autoResizable="true">
+                        <Label text="Tracking Status" />
+                        <t:template>
+                            <Text class="textClass" text="{Subcontracting>details/TrackingStatus}"/>
+                        </t:template>
+                    </t:Column>
+
+                    <t:Column app:p13nKey="Status_col1" sortProperty="details/status" headerMenu="menu" resizable="true" width="11rem" autoResizable="true" visible="false">
+                        <Label text="Status" />
+                        <t:template>
+                            <Text class="textClass" text="{Subcontracting>details/status}"/>
+                        </t:template>
+                    </t:Column>
+
+                    <t:Column app:p13nKey="FeederSystem_col" visible="false" sortProperty="details/HeaderInfo/FeederSystem" headerMenu="menu" resizable="true" width="11rem" autoResizable="true">
+                        <Label text="Feeder System" />
+                        <t:template>
+                            <Text class="textClass" text="{Subcontracting>details/HeaderInfo/FeederSystem}"/>
+                        </t:template>
+                    </t:Column>
+
+
+                    <t:Column app:p13nKey="OrderingParty_col" sortProperty="details/HeaderInfo/orderingPartyLbnId" headerMenu="menu" resizable="true" width="11rem" autoResizable="true" visible="false">
+                        <Label text="Ordering Party" />
+                        <t:template>
+                            <Text class="textClass" text="{Subcontracting>details/HeaderInfo/orderingPartyLbnId}"/>
+                        </t:template>
+                    </t:Column>
+
+                    <t:Column app:p13nKey="PurchasingParty_col" sortProperty="details/HeaderInfo/purchasingParty" headerMenu="menu" resizable="true" width="11rem" autoResizable="true" visible="false">
+                        <Label text="Purchasing Party" />
+                        <t:template>
+                            <Text class="textClass" text="{Subcontracting>details/HeaderInfo/purchasingParty}"/>
+                        </t:template>
+                    </t:Column>
+                    <t:Column app:p13nKey="BillFromParty_col" sortProperty="details/HeaderInfo/billFromParty" headerMenu="menu" resizable="true" width="11rem" autoResizable="true" visible="false">
+                        <Label text="Bill From Party" />
+                        <t:template>
+                            <Text class="textClass" text="{Subcontracting>details/HeaderInfo/billFromParty}"/>
+                        </t:template>
+                    </t:Column>
+                    <t:Column app:p13nKey="SenderSystemId_col" sortProperty="details/HeaderInfo/senderSystemId" headerMenu="menu" resizable="true" width="11rem" autoResizable="true" visible="false">
+                        <Label text="Sender System Id" />
+                        <t:template>
+                            <Text class="textClass" text="{Subcontracting>details/HeaderInfo/senderSystemId}"/>
+                        </t:template>
+                    </t:Column>
+
+
+                    <t:Column app:p13nKey="Shipper_Company_col" sortProperty="details/Shipper/COMPANY" headerMenu="menu" resizable="true" width="11rem" autoResizable="true" visible="false">
+                        <Label text="Shipper Company" />
+                        <t:template>
+                            <Text class="textClass" text="{Subcontracting>details/Shipper/COMPANY}"/>
+                        </t:template>
+                    </t:Column>
+                    <t:Column app:p13nKey="Shipper_Contact_col" sortProperty="details/Shipper/CONTACT" headerMenu="menu" resizable="true" width="11rem" autoResizable="true" visible="false">
+                        <Label text="Shipper Contact" />
+                        <t:template>
+                            <Text class="textClass" text="{Subcontracting>details/Shipper/CONTACT}"/>
+                        </t:template>
+                    </t:Column>
+                    <t:Column app:p13nKey="Shipper_Address1_col" sortProperty="details/Shipper/ADDRESS_LINE1" headerMenu="menu" resizable="true" width="11rem" autoResizable="true" visible="false">
+                        <Label text="Shipper Address_line1" />
+                        <t:template>
+                            <Text class="textClass" text="{Subcontracting>details/Shipper/ADDRESS_LINE1}"/>
+                        </t:template>
+                    </t:Column>
+                    <t:Column app:p13nKey="Shipper_Address2_col" sortProperty="details/Shipper/ADDRESS_LINE2" headerMenu="menu" resizable="true" width="11rem" autoResizable="true" visible="false">
+                        <Label text="Shipper Address_line2" />
+                        <t:template>
+                            <Text class="textClass" text="{Subcontracting>details/Shipper/ADDRESS_LINE2}"/>
+                        </t:template>
+                    </t:Column>
+                    <t:Column app:p13nKey="Shipper_City_col" sortProperty="details/Shipper/CITY" headerMenu="menu" resizable="true" width="11rem" autoResizable="true" visible="false">
+                        <Label text="Shipper City" />
+                        <t:template>
+                            <Text class="textClass" text="{Subcontracting>details/Shipper/CITY}"/>
+                        </t:template>
+                    </t:Column>
+                    <t:Column app:p13nKey="Shipper_State_col" sortProperty="details/Shipper/STATE" headerMenu="menu" resizable="true" width="11rem" autoResizable="true" visible="false">
+                        <Label text="Shipper State" />
+                        <t:template>
+                            <Text class="textClass" text="{Subcontracting>details/Shipper/STATE}"/>
+                        </t:template>
+                    </t:Column>
+                    <t:Column app:p13nKey="Shipper_Zipcode_col" sortProperty="details/Shipper/ZIPCODE" headerMenu="menu" resizable="true" width="11rem" autoResizable="true" visible="false">
+                        <Label text="Shipper Zipcode" />
+                        <t:template>
+                            <Text class="textClass" text="{Subcontracting>details/Shipper/ZIPCODE}"/>
+                        </t:template>
+                    </t:Column>
+
+                    <t:Column app:p13nKey="Shipper_Phone_col" sortProperty="details/Shipper/PHONE" headerMenu="menu" resizable="true" width="11rem" autoResizable="true" visible="false">
+                        <Label text="Shipper Phone" />
+                        <t:template>
+                            <Text class="textClass" text="{Subcontracting>details/Shipper/PHONE}"/>
+                        </t:template>
+                    </t:Column>
+                    <t:Column app:p13nKey="Shipper_Email_col" sortProperty="details/Shipper/EMAIL" headerMenu="menu" resizable="true" width="11rem" autoResizable="true" visible="false">
+                        <Label text="Shipper Email" />
+                        <t:template>
+                            <Text class="textClass" text="{Subcontracting>details/Shipper/EMAIL}"/>
+                        </t:template>
+                    </t:Column>
+
+
+                    <t:Column app:p13nKey="ShipTo_Contact_col" sortProperty="details/ShipTo/CONTACT" headerMenu="menu" resizable="true" width="11rem" autoResizable="true" visible="false">
+                        <Label text="ShipTo Contact" />
+                        <t:template>
+                            <Text class="textClass" text="{Subcontracting>details/ShipTo/CONTACT}"/>
+                        </t:template>
+                    </t:Column>
+                    <t:Column app:p13nKey="ShipTo_Address1_col" sortProperty="details/ShipTo/ADDRESS_LINE1" headerMenu="menu" resizable="true" width="11rem" autoResizable="true" visible="false">
+                        <Label text="ShipTo Address_line1" />
+                        <t:template>
+                            <Text class="textClass" text="{Subcontracting>details/ShipTo/ADDRESS_LINE1}"/>
+                        </t:template>
+                    </t:Column>
+                    <t:Column app:p13nKey="ShipTo_Address2_col" sortProperty="details/ShipTo/ADDRESS_LINE2" headerMenu="menu" resizable="true" width="11rem" autoResizable="true" visible="false">
+                        <Label text="ShipTo Address_line2" />
+                        <t:template>
+                            <Text class="textClass" text="{Subcontracting>details/ShipTo/ADDRESS_LINE2}"/>
+                        </t:template>
+                    </t:Column>
+                    <t:Column app:p13nKey="ShipTo_City_col" sortProperty="details/ShipTo/CITY" headerMenu="menu" resizable="true" width="11rem" autoResizable="true" visible="false">
+                        <Label text="ShipTo City" />
+                        <t:template>
+                            <Text class="textClass" text="{Subcontracting>details/ShipTo/CITY}"/>
+                        </t:template>
+                    </t:Column>
+                    <t:Column app:p13nKey="ShipTo_State_col" sortProperty="details/ShipTo/STATE" headerMenu="menu" resizable="true" width="11rem" autoResizable="true" visible="false">
+                        <Label text="ShipTo State" />
+                        <t:template>
+                            <Text class="textClass" text="{Subcontracting>details/ShipTo/STATE}"/>
+                        </t:template>
+                    </t:Column>
+                    <t:Column app:p13nKey="ShipTo_Zipcode_col" sortProperty="details/ShipTo/ZIPCODE" headerMenu="menu" resizable="true" width="11rem" autoResizable="true" visible="false">
+                        <Label text="ShipTo Zipcode" />
+                        <t:template>
+                            <Text class="textClass" text="{Subcontracting>details/ShipTo/ZIPCODE}"/>
+                        </t:template>
+                    </t:Column>
+                    <t:Column app:p13nKey="ShipTo_Country_col" sortProperty="details/ShipTo/COUNTRY" headerMenu="menu" resizable="true" width="11rem" autoResizable="true" visible="false">
+                        <Label text="ShipTo Country" />
+                        <t:template>
+                            <Text class="textClass" text="{Subcontracting>details/ShipTo/COUNTRY}"/>
+                        </t:template>
+                    </t:Column>
+
+                    <t:Column app:p13nKey="CarrierLbnId_col" sortProperty="details/HeaderInfo/carrierLbnId" headerMenu="menu" resizable="true" width="11rem" autoResizable="true" visible="false">
+                        <Label text="Carrier Lbn Id" />
+                        <t:template>
+                            <Text class="textClass" text="{Subcontracting>details/HeaderInfo/carrierLbnId}"/>
+                        </t:template>
+                    </t:Column>
+
+
+                    <t:Column app:p13nKey="ShipTo_Phone_col" sortProperty="details/ShipTo/PHONE" headerMenu="menu" resizable="true" width="11rem" autoResizable="true" visible="false">
+                        <Label text="ShipTo Phone" />
+                        <t:template>
+                            <Text class="textClass" text="{Subcontracting>details/ShipTo/PHONE}"/>
+                        </t:template>
+                    </t:Column>
+                    <t:Column app:p13nKey="ShipTo_Email_col" sortProperty="details/ShipTo/EMAIL" headerMenu="menu" resizable="true" width="11rem" autoResizable="true" visible="false">
+                        <Label text="ShipTo Email" />
+                        <t:template>
+                            <Text class="textClass" text="{Subcontracting>details/ShipTo/EMAIL}"/>
+                        </t:template>
+                    </t:Column>
+
+                    <t:Column app:p13nKey="ShipFrom_Company_col" sortProperty="details/ShipFrom/COMPANY" headerMenu="menu" resizable="true" width="11rem" autoResizable="true" visible="false">
+                        <Label text="ShipFrom Company" />
+                        <t:template>
+                            <Text class="textClass" text="{Subcontracting>details/ShipFrom/COMPANY}"/>
+                        </t:template>
+                    </t:Column>
+                    <t:Column app:p13nKey="ShipFrom_Contact_col" sortProperty="details/ShipFrom/CONTACT" headerMenu="menu" resizable="true" width="11rem" autoResizable="true" visible="false">
+                        <Label text="ShipFrom Contact" />
+                        <t:template>
+                            <Text class="textClass" text="{Subcontracting>details/ShipFrom/CONTACT}"/>
+                        </t:template>
+                    </t:Column>
+                    <t:Column app:p13nKey="ShipFrom_Address1_col" sortProperty="details/ShipFrom/ADDRESS_LINE1" headerMenu="menu" resizable="true" width="11rem" autoResizable="true" visible="false">
+                        <Label text="ShipFrom Address_line1" />
+                        <t:template>
+                            <Text class="textClass" text="{Subcontracting>details/ShipFrom/ADDRESS_LINE1}"/>
+                        </t:template>
+                    </t:Column>
+                    <t:Column app:p13nKey="ShipFrom_Address2_col" sortProperty="details/ShipFrom/ADDRESS_LINE2" headerMenu="menu" resizable="true" width="11rem" autoResizable="true" visible="false">
+                        <Label text="ShipFrom Address_line2" />
+                        <t:template>
+                            <Text class="textClass" text="{Subcontracting>details/ShipFrom/ADDRESS_LINE2}"/>
+                        </t:template>
+                    </t:Column>
+                    <t:Column app:p13nKey="ShipFrom_City_col" sortProperty="details/ShipFrom/CITY" headerMenu="menu" resizable="true" width="11rem" autoResizable="true" visible="false">
+                        <Label text="ShipFrom City" />
+                        <t:template>
+                            <Text class="textClass" text="{Subcontracting>details/ShipFrom/CITY}"/>
+                        </t:template>
+                    </t:Column>
+                    <t:Column app:p13nKey="ShipFrom_State_col" sortProperty="details/ShipFrom/STATE" headerMenu="menu" resizable="true" width="11rem" autoResizable="true" visible="false">
+                        <Label text="ShipFrom State" />
+                        <t:template>
+                            <Text class="textClass" text="{Subcontracting>details/ShipFrom/STATE}"/>
+                        </t:template>
+                    </t:Column>
+                    <t:Column app:p13nKey="ShipFrom_Zipcode_col" sortProperty="details/ShipFrom/ZIPCODE" headerMenu="menu" resizable="true" width="11rem" autoResizable="true" visible="false">
+                        <Label text="ShipFrom Zipcode" />
+                        <t:template>
+                            <Text class="textClass" text="{Subcontracting>details/ShipFrom/ZIPCODE}"/>
+                        </t:template>
+                    </t:Column>
+                    <t:Column app:p13nKey="ShipFrom_Country_col" sortProperty="details/ShipFrom/COUNTRY" headerMenu="menu" resizable="true" width="11rem" autoResizable="true" visible="false">
+                        <Label text="ShipFrom Country" />
+                        <t:template>
+                            <Text class="textClass" text="{Subcontracting>details/ShipFrom/COUNTRY}"/>
+                        </t:template>
+                    </t:Column>
+                    <t:Column app:p13nKey="ShipFrom_Phone_col" sortProperty="details/ShipFrom/PHONE" headerMenu="menu" resizable="true" width="11rem" autoResizable="true" visible="false">
+                        <Label text="ShipFrom Phone" />
+                        <t:template>
+                            <Text class="textClass" text="{Subcontracting>details/ShipFrom/PHONE}"/>
+                        </t:template>
+                    </t:Column>
+                    <t:Column app:p13nKey="ShipFrom_Email_col" sortProperty="details/ShipFrom/EMAIL" headerMenu="menu" resizable="true" width="11rem" autoResizable="true" visible="false">
+                        <Label text="ShipFrom Email" />
+                        <t:template>
+                            <Text class="textClass" text="{Subcontracting>details/ShipFrom/EMAIL}"/>
+                        </t:template>
+                    </t:Column>
+
+                    <t:Column app:p13nKey="SoldTo_Company_col" sortProperty="details/SoldTo/COMPANY" headerMenu="menu" resizable="true" width="11rem" autoResizable="true" visible="false">
+                        <Label text="SoldTo Company" />
+                        <t:template>
+                            <Text class="textClass" text="{Subcontracting>details/SoldTo/COMPANY}"/>
+                        </t:template>
+                    </t:Column>
+                    <t:Column app:p13nKey="SoldTo_Contact_col" sortProperty="details/SoldTo/CONTACT" headerMenu="menu" resizable="true" width="11rem" autoResizable="true" visible="false">
+                        <Label text="SoldTo Contact" />
+                        <t:template>
+                            <Text class="textClass" text="{Subcontracting>details/SoldTo/CONTACT}"/>
+                        </t:template>
+                    </t:Column>
+                    <t:Column app:p13nKey="SoldTo_Address1_col" sortProperty="details/SoldTo/ADDRESS_LINE1" headerMenu="menu" resizable="true" width="11rem" autoResizable="true" visible="false">
+                        <Label text="SoldTo Address_line1" />
+                        <t:template>
+                            <Text class="textClass" text="{Subcontracting>details/SoldTo/ADDRESS_LINE1}"/>
+                        </t:template>
+                    </t:Column>
+                    <t:Column app:p13nKey="SoldTo_Address2_col" sortProperty="details/SoldTo/ADDRESS_LINE2" headerMenu="menu" resizable="true" width="11rem" autoResizable="true" visible="false">
+                        <Label text="SoldTo Address_line2" />
+                        <t:template>
+                            <Text class="textClass" text="{Subcontracting>details/SoldTo/ADDRESS_LINE2}"/>
+                        </t:template>
+                    </t:Column>
+                    <t:Column app:p13nKey="SoldTo_City_col" sortProperty="details/SoldTo/CITY" headerMenu="menu" resizable="true" width="11rem" autoResizable="true" visible="false">
+                        <Label text="SoldTo City" />
+                        <t:template>
+                            <Text class="textClass" text="{Subcontracting>details/SoldTo/CITY}"/>
+                        </t:template>
+                    </t:Column>
+                    <t:Column app:p13nKey="SoldTo_State_col" sortProperty="details/SoldTo/STATE" headerMenu="menu" resizable="true" width="11rem" autoResizable="true" visible="false">
+                        <Label text="SoldTo State" />
+                        <t:template>
+                            <Text class="textClass" text="{Subcontracting>details/SoldTo/STATE}"/>
+                        </t:template>
+                    </t:Column>
+                    <t:Column app:p13nKey="SoldTo_Zipcode_col" sortProperty="details/SoldTo/ZIPCODE" headerMenu="menu" resizable="true" width="11rem" autoResizable="true" visible="false">
+                        <Label text="SoldTo Zipcode" />
+                        <t:template>
+                            <Text class="textClass" text="{Subcontracting>details/SoldTo/ZIPCODE}"/>
+                        </t:template>
+                    </t:Column>
+                    <t:Column app:p13nKey="SoldTo_Country_col" sortProperty="details/SoldTo/COUNTRY" headerMenu="menu" resizable="true" width="11rem" autoResizable="true" visible="false">
+                        <Label text="SoldTo Country" />
+                        <t:template>
+                            <Text class="textClass" text="{Subcontracting>details/SoldTo/COUNTRY}"/>
+                        </t:template>
+                    </t:Column>
+                    <t:Column app:p13nKey="SoldTo_Phone_col" sortProperty="details/SoldTo/PHONE" headerMenu="menu" resizable="true" width="11rem" autoResizable="true" visible="false">
+                        <Label text="SoldTo Phone" />
+                        <t:template>
+                            <Text class="textClass" text="{Subcontracting>details/SoldTo/PHONE}"/>
+                        </t:template>
+                    </t:Column>
+                    <t:Column app:p13nKey="SoldTo_Email_col" sortProperty="details/SoldTo/EMAIL" headerMenu="menu" resizable="true" width="11rem" autoResizable="true" visible="false">
+                        <Label text="SoldTo Email" />
+                        <t:template>
+                            <Text class="textClass" text="{Subcontracting>details/SoldTo/EMAIL}"/>
+                        </t:template>
+                    </t:Column>
+
+                    <t:Column app:p13nKey="Items_col" headerMenu="menu" resizable="true" width="11rem" autoResizable="true" visible="false">
+                        <Label text="Items Count" />
+                        <t:template>
+                            <Text text="{path: 'Subcontracting>details/Items', formatter: '.Formatter.formatShippingCharges'}"/>
+                        </t:template>
+                    </t:Column>
+                    <t:Column app:p13nKey="Packages_col" headerMenu="menu" resizable="true" width="11rem" autoResizable="true" visible="false">
+                        <Label text="Packages Count" />
+                        <t:template>
+                            <Text text="{path: 'Subcontracting>details/Packages', formatter: '.Formatter.formatShippingCharges'}"/>
+                        </t:template>
+                    </t:Column>
+                    <t:Column app:p13nKey="ItemInfo_col" headerMenu="menu" resizable="true" width="11rem" autoResizable="true" visible="false">
+                        <Label text="Int. Item Info" />
+                        <t:template>
+                            <Text text="{path: 'Subcontracting>details/InternationalDetails/ItemInfo', formatter: '.Formatter.formatShippingCharges'}"/>
+                        </t:template>
+                    </t:Column>
+
+
+                    <t:Column app:p13nKey="PaymentType_col" sortProperty="details/CarrierDetails/PaymentType" headerMenu="menu" resizable="true" width="11rem" autoResizable="true" visible="false">
+                        <Label text="Payment Type" />
+                        <t:template>
+                            <Text class="textClass" text="{Subcontracting>details/CarrierDetails/PaymentType}"/>
+                        </t:template>
+                    </t:Column>
+
+                    <t:Column app:p13nKey="UserId_col" sortProperty="details/CarrierDetails/UserId" headerMenu="menu" resizable="true" width="11rem" autoResizable="true" visible="false">
+                        <Label text="User Id" />
+                        <t:template>
+                            <Text class="textClass" text="{Subcontracting>details/CarrierDetails/UserId}"/>
+                        </t:template>
+                    </t:Column>
+                    <t:Column app:p13nKey="Password_col" sortProperty="details/CarrierDetails/Password" headerMenu="menu" resizable="true" width="11rem" autoResizable="true" visible="false">
+                        <Label text="Password" />
+                        <t:template>
+                            <Text class="textClass" text="{Subcontracting>details/CarrierDetails/Password}"/>
+                        </t:template>
+                    </t:Column>
+                    <t:Column app:p13nKey="AccessKey_col" sortProperty="details/CarrierDetails/AccessKey" headerMenu="menu" resizable="true" width="11rem" autoResizable="true" visible="false">
+                        <Label text="Access Key" />
+                        <t:template>
+                            <Text class="textClass" text="{Subcontracting>details/CarrierDetails/AccessKey}"/>
+                        </t:template>
+                    </t:Column>
+
+                    <t:Column app:p13nKey="ShippingCharges_col" headerMenu="menu" resizable="true" width="11rem" autoResizable="true" visible="false">
+                        <Label text="Shipping Charges" />
+                        <t:template>
+                            <Text text="{
+        path: 'Subcontracting>details/shippingCharges',
+        formatter: '.Formatter.formatShippingCharges'
+    }"/>
+
+
+                        </t:template>
+                    </t:Column>
+                    <t:Column app:p13nKey="ShippingDocuments_col" headerMenu="menu" resizable="true" width="11rem" autoResizable="true" visible="false">
+                        <Label text="Shipping Documents" />
+                        <t:template>
+                            <Text text="{path: 'Subcontracting>details/shippingDocuments/docName', formatter: '.Formatter.formatShippingCharges'}"/>
+                        </t:template>
+                    </t:Column>
+                </t:columns>
+            </t:Table>
+        </f:content>
+    </f:DynamicPage>
+</mvc:View>

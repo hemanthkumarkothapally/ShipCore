@@ -1,0 +1,249 @@
+<mvc:View xmlns:fb="sap.ui.comp.filterbar" xmlns:f="sap.f" xmlns:table="sap.ui.table"     xmlns:columnmenu="sap.m.table.columnmenu"
+        xmlns:app="http://schemas.sap.com/sapui5/extension/sap.ui.core.CustomData/1"
+
+    xmlns:core="sap.ui.core" controllerName="shipcorepro.controller.GlobalTrackandTrace"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:sap.ui.fl="sap.ui.fl"
+    xmlns:sap.ui.dt="sap.ui.dt"
+    xmlns:vm="sap.ui.fl.variants"
+    xmlns:p13n="sap.m.p13n">
+    <f:DynamicPage id="GlobalTrackandTracepage" preserveHeaderStateOnScroll="true" showFooter="true"  fitContent="true">
+        <f:title>
+            <f:DynamicPageTitle>
+                <f:heading>
+                    <HBox alignItems="Center" renderType="Bare">
+                        <items>
+                            <core:Icon src="sap-icon://world" size="1.2rem" color="green" />
+                            <Title text="Global Track &amp; Trace" level="H6" class="sapUiSmallMarginBegin"/>
+                        </items>
+                    </HBox>
+                </f:heading>
+              
+            </f:DynamicPageTitle>
+        </f:title>
+          <f:header>
+            <f:DynamicPageHeader>
+                <f:content>
+                    <fb:FilterBar id="_filterbar" persistencyKey="myPersKey" useToolbar="false" search=".onSearch" filterChange=".onFilterChange" afterVariantLoad=".onAfterVariantLoad">
+                    <fb:filterGroupItems>
+                    <fb:FilterGroupItem name="id" label="Id" groupName="Group1" visibleInFilterBar="true">
+                    <fb:control>
+                    <Input ></Input>
+                    </fb:control>
+                    </fb:FilterGroupItem>
+                    </fb:filterGroupItems>
+                    </fb:FilterBar>
+                </f:content>
+            </f:DynamicPageHeader>
+        </f:header>
+
+    <!-- <Page id="GlobalTrackandTracepage">
+        <headerContent>
+            <core:Icon class="sapUiSmallMarginBegin" src="sap-icon://world"></core:Icon>
+            <Title text="Global Track &amp; Trace"></Title>
+            <ToolbarSpacer ></ToolbarSpacer>
+            <SearchField placeholder="Search tracking details...." width="15rem"></SearchField>
+            <Button icon="sap-icon://search" text="Tracking Details" press=".onTrackingDetailsFilterpress"></Button>
+        </headerContent>
+        <content> -->
+        <f:content>
+
+                <table:Table id="gttTable" sap.ui.fl:flexibility="sap/m/flexibility/EngineFlex"  rows="{GlobalTrackandTraceModel>/Fetched}" selectionMode="None" rowMode="Auto" ariaLabelledBy="title" class="gttTable">
+                        <table:extension>
+                    <OverflowToolbar>
+                        <ToolbarSpacer/>
+                        
+                    <SearchField width="30%" class="sapUiSmallMargin" />
+                                <Button icon="sap-icon://search" text="Tracking Details" press=".onTrackingDetailsFilterpress"></Button>
+                                                        <Button icon="sap-icon://action-settings" press="openPersoDialogPress"/>
+
+                    </OverflowToolbar>
+                </table:extension>
+                 <table:dependents>
+            
+                    <columnmenu:Menu id="menu1" showTableSettingsButton="true" tableSettingsPressed="openPersoDialogPress">
+                    </columnmenu:Menu>
+                </table:dependents>
+                <table:noData>
+                    <IllustratedMessage enableVerticalResponsiveness="true"/>
+                </table:noData>
+                    <!-- Actions -->
+                    <table:columns>
+                        <table:Column app:p13nKey="Actions_col" headerMenu="menu" label="Action" visible="true" width="5rem">
+                            <table:template>
+                                <!-- <Button icon="sap-icon://show" type="Emphasized" press=".onViewTrackingDetails"/> -->
+                                <core:Icon src="sap-icon://show" class="buttonClass" size="1rem" color="white" press="onViewTrackingDetails"></core:Icon>
+
+                            </table:template>
+                        </table:Column>
+
+                        <table:Column app:p13nKey="Id_col" headerMenu="menu" label="Id" visible="true" width="5rem">
+                            <table:template>
+                                <Text class="textClass" text="{GlobalTrackandTraceModel>id}" />
+                            </table:template>
+                        </table:Column>
+
+                        <table:Column app:p13nKey="shipperId_col" headerMenu="menu" label="shipper Id" visible="true" width="9rem">
+                            <table:template>
+                                <Text class="textClass" text="{GlobalTrackandTraceModel>details/shipper/shipperLBNID}" />
+                            </table:template>
+                        </table:Column>
+
+                        <table:Column app:p13nKey="carrierId_col" headerMenu="menu" label="carrier Id" visible="true" width="9rem">
+                            <table:template>
+                                <Text class="textClass" text="{GlobalTrackandTraceModel>details/carrier/carrierLBNID}" />
+                            </table:template>
+                        </table:Column>
+
+                        <table:Column app:p13nKey="Date_col" headerMenu="menu" label="Date" visible="true" width="14rem">
+                            <table:template>
+                                <Text class="textClass" text="{GlobalTrackandTraceModel>details/creationDateTimeUTC}" />
+                            </table:template>
+                        </table:Column>
+
+                        <table:Column app:p13nKey="OrderId_col" headerMenu="menu" label="Order Id" visible="true" width="10rem">
+                            <table:template>
+                                <Text class="textClass" text="{GlobalTrackandTraceModel>details/shipment/orderId}" />
+                            </table:template>
+                        </table:Column>
+
+                        <table:Column app:p13nKey="TransportationMode_col" headerMenu="menu" label="Transportation Mode" visible="false" width="10rem">
+                            <table:template>
+                                <Text class="textClass" text="{GlobalTrackandTraceModel>details/shipment/transportationMode}" />
+                            </table:template>
+                        </table:Column>
+
+                        <table:Column app:p13nKey="TransportMeansStandardCode_col" headerMenu="menu" label="Transport Means Standard Code" visible="false" width="15rem">
+                            <table:template>
+                                <Text class="textClass" text="{GlobalTrackandTraceModel>details/shipment/transportMeans/transportMeansStandardCode}" />
+                            </table:template>
+                        </table:Column>
+
+                        <table:Column app:p13nKey="TrackedObjects_col" headerMenu="menu" label="Tracked Objects" visible="false" width="9rem">
+                            <table:template>
+                                <Text text="{= ${GlobalTrackandTraceModel>details/shipment/transportMeans/trackedObjects}.length }" />
+                            </table:template>
+                        </table:Column>
+
+                        <table:Column app:p13nKey="DangerousGoodsIndicator_col" headerMenu="menu" label="Dangerous Goods Indicator" visible="false" width="12rem">
+                            <table:template>
+                                <Text class="textClass" text="{GlobalTrackandTraceModel>details/shipment/dangerousGoodsIndicator}" />
+                            </table:template>
+                        </table:Column>
+
+                        <table:Column app:p13nKey="Incoterm_col" headerMenu="menu" label="Incoterm" visible="false" width="7rem">
+                            <table:template>
+                                <Text class="textClass" text="{GlobalTrackandTraceModel>details/shipment/incoterm}" />
+                            </table:template>
+                        </table:Column>
+
+                        <table:Column app:p13nKey="IncotermLocation_col" headerMenu="menu" label="Incoterm Location" visible="false" width="10rem">
+                            <table:template>
+                                <Text class="textClass" text="{GlobalTrackandTraceModel>details/shipment/incotermLocation}" />
+                            </table:template>
+                        </table:Column>
+
+                        <table:Column app:p13nKey="WeightValue_col" headerMenu="menu" label="Weight Value" visible="false" width="7rem">
+                            <table:template>
+                                <Text class="textClass" text="{GlobalTrackandTraceModel>details/shipment/cargoGrossWeightTotalQuantity/value}" />
+                            </table:template>
+                        </table:Column>
+
+                        <table:Column app:p13nKey="WeightUnit_col" headerMenu="menu" label="Weight Unit" visible="false" width="5rem">
+                            <table:template>
+                                <Text class="textClass" text="{GlobalTrackandTraceModel>details/shipment/cargoGrossWeightTotalQuantity/unit}" />
+                            </table:template>
+                        </table:Column>
+
+                        <table:Column app:p13nKey="VolumeValue_col" headerMenu="menu" label="Volume Value" visible="false" width="7rem">
+                            <table:template>
+                                <Text class="textClass" text="{GlobalTrackandTraceModel>details/shipment/cargoGrossVolumeTotalQuantity/value}" />
+                            </table:template>
+                        </table:Column>
+
+                        <table:Column app:p13nKey="VolumeUnit_col" headerMenu="menu" label="Volume Unit" visible="false" width="5rem">
+                            <table:template>
+                                <Text class="textClass" text="{GlobalTrackandTraceModel>details/shipment/cargoGrossVolumeTotalQuantity/unit}" />
+                            </table:template>
+                        </table:Column>
+
+                        <table:Column app:p13nKey="CarrierReferenceDocument_col" headerMenu="menu" label="Carrier Reference Document" visible="false" width="16rem">
+                            <table:template>
+                                <Text text="{ path: 'GlobalTrackandTraceModel>details/shipment/carrierReferenceDocument', formatter: '.formatCarrierRefs' }" />
+                            </table:template>
+                        </table:Column>
+
+                        <table:Column app:p13nKey="ShippingType_col" headerMenu="menu" label="Shipping Type" visible="false" width="10rem">
+                            <table:template>
+                                <Text class="textClass" text="{GlobalTrackandTraceModel>details/shipment/shippingType}" />
+                            </table:template>
+                        </table:Column>
+
+                        <table:Column app:p13nKey="DocumentReference_col" headerMenu="menu" label="Document Reference" visible="false" width="16rem">
+                            <table:template>
+                                <Text text="{ path: 'GlobalTrackandTraceModel>details/shipment/documentReference', formatter: '.formatCarrierRefs' }" />
+                            </table:template>
+                        </table:Column>
+
+                        <table:Column app:p13nKey="Stops_col" headerMenu="menu" label="Stops" visible="false" width="7rem">
+                            <table:template>
+                                <Text text="{= ${GlobalTrackandTraceModel>details/shipment/stops}.length }" />
+                            </table:template>
+                        </table:Column>
+
+                        <table:Column app:p13nKey="TechnicalId_col" headerMenu="menu" label="Technical Id" visible="false" width="24rem">
+                            <table:template>
+                                <Text class="textClass" text="{GlobalTrackandTraceModel>details/technicalId}" maxLines="1" />
+                            </table:template>
+                        </table:Column>
+
+                        <table:Column app:p13nKey="Tracking#_col" headerMenu="menu" label="Tracking#" visible="true" width="10rem">
+                            <table:template>
+                                <Text class="textClass" text="{GlobalTrackandTraceModel>details/XTRACKINGNO}" />
+                            </table:template>
+                        </table:Column>
+
+                        <!-- <table:Column app:p13nKey="Actions_col" headerMenu="menu" label="Carrier" width="10rem">
+                <table:template>
+                    <Text class="textClass" text="{GlobalTrackandTraceModel>details/Carrier}" />
+                </table:template>
+            </table:Column> -->
+                        <table:Column app:p13nKey="Carrier_col" headerMenu="menu" label="Carrier" visible="true" width="8rem">
+                            <table:template>
+                               
+                                <GenericTag text="{GlobalTrackandTraceModel>details/Carrier}"
+                                status="{
+        path: 'GlobalTrackandTraceModel>details/Carrier',
+        formatter: '.formatCarrierStatus'
+    }"
+                                design="StatusIconHidden"/>
+                            </table:template>
+                        </table:Column>
+
+
+                        <table:Column app:p13nKey="Status_col" headerMenu="menu" label="Status" visible="true" width="10rem">
+                            <table:template>
+                                <ObjectStatus inverted="true"  text="{GlobalTrackandTraceModel>details/CarrierStatus}"  state="{path: 'GlobalTrackandTraceModel>details/CarrierStatus', formatter: '.normalizeCarrierStatus'}"/>
+                            </table:template>
+                        </table:Column>
+
+                        <table:Column app:p13nKey="LBNStatus_col" headerMenu="menu" label="L B N Status" visible="false" width="10rem">
+                            <table:template>
+                                <ObjectStatus text="{GlobalTrackandTraceModel>details/LBNStatus}" />
+                            </table:template>
+                        </table:Column>
+
+                        <table:Column app:p13nKey="Tracking Events_col" headerMenu="menu" label="Tracking Events" visible="false" width="10rem">
+                            <table:template>
+                                <Text text="{= ${GlobalTrackandTraceModel>details/trackingEvents}.length }" />
+                            </table:template>
+                        </table:Column>
+
+                    </table:columns>
+                </table:Table>
+  </f:content>
+    </f:DynamicPage>
+        <!-- </content>
+    </Page> -->
+</mvc:View>

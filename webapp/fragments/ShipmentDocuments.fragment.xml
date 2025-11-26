@@ -1,0 +1,67 @@
+<core:FragmentDefinition
+  xmlns="sap.m"
+  xmlns:core="sap.ui.core"
+  xmlns:layout="sap.ui.layout">
+  <Dialog
+    id="idShipmentDialog"
+contentWidth="600px"
+    class="sapUiResponsiveContentPadding"
+    draggable="false"
+    title="Shipment Documents">
+    
+      <!-- Header row with tracking and carrier -->
+      <HBox justifyContent="Start" alignItems="Center" width="100%" >
+        <Text text="{= 'Tracking: ' + ${loginModel>/selectedData/HeaderInfo/XTRACKINGNO}}" wrapping="false" class="sapUiSmallMarginEnd" />
+        <ToolbarSeparator ></ToolbarSeparator>
+                            <GenericTag text="{loginModel>/selectedData/CarrierDetails/Carrier}" status="{
+            path: 'loginModel>/selectedData/CarrierDetails/Carrier',
+            formatter: '.Formatter.formatCarrierStatus'
+        }" press="onGenericTagPress" class="sapUiSmallMarginBegin"/>
+      </HBox>
+
+      <!-- Table -->
+      <Table id="idDocsTable" class="tableclass" inset="false" width="100%" growing="false" items="{loginModel>/shippingDocuments}">
+
+        <columns>
+          <Column>
+            <Text text="Doc Provider"/>
+          </Column>
+          <Column minScreenWidth="Tablet" demandPopin="false">
+            <Text text="Content Type"/>
+          </Column>
+          <Column hAlign="Center" minScreenWidth="Tablet" demandPopin="true">
+            <Text text="Copies To Print"/>
+          </Column>
+          <Column>
+            <Text text="Doc Name"/>
+          </Column>
+          <Column>
+            <Text text="Doc Type"/>
+          </Column>
+          <Column hAlign="Center">
+            <Text text="Actions"/>
+          </Column>
+        </columns>
+
+        <items>
+          <ColumnListItem type="Active">
+            <cells>
+              <Text text="{loginModel>docProvider}" wrapping="false" />
+              <Text text="{loginModel>contentType}" wrapping="false" />
+              <Text text="{loginModel>copiesToPrint}" wrapping="false" />
+              <!-- doc name with ellipsis and tooltip -->
+              <Text text="{loginModel>docName}" wrapping="false" tooltip="{name}" />
+              <Text text="{loginModel>docType}" wrapping="false" />
+              <HBox justifyContent="Center" renderType="Bare">
+                <Button icon="sap-icon://download" tooltip="Download" press=".onDownloadDocument" type="Transparent" />
+                <Button icon="sap-icon://print" tooltip="Print" press=".onPrintDocument" type="Transparent" />
+              </HBox>
+            </cells>
+          </ColumnListItem>
+        </items>
+      </Table>
+    <endButton>
+    <Button text="Close" press="onClosePress"></Button>
+    </endButton>
+  </Dialog>
+</core:FragmentDefinition>

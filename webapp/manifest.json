@@ -1,0 +1,127 @@
+{
+  "_version": "1.76.0",
+  "sap.app": {
+    "id": "shipcorepro",
+    "type": "application",
+    "i18n": "i18n/i18n.properties",
+    "applicationVersion": {
+      "version": "0.0.1"
+    },
+    "title": "{{appTitle}}",
+    "description": "{{appDescription}}",
+    "resources": "resources.json",
+    "sourceTemplate": {
+      "id": "@sap/generator-fiori:basic",
+      "version": "1.19.5",
+      "toolsId": "ee2264c3-a547-48d0-90a9-619fc78dc1e8"
+    }
+  },
+  "sap.ui": {
+    "technology": "UI5",
+    "icons": {
+      "icon": "",
+      "favIcon": "",
+      "phone": "",
+      "phone@2": "",
+      "tablet": "",
+      "tablet@2": ""
+    },
+    "deviceTypes": {
+      "desktop": true,
+      "tablet": true,
+      "phone": true
+    }
+  },
+  "sap.ui5": {
+    "flexEnabled": false,
+    "dependencies": {
+      "minUI5Version": "1.142.1",
+      "libs": {
+        "sap.m": {},
+        "sap.ui.core": {},
+        "sap.tnt":{}
+      }
+    },
+    "contentDensities": {
+      "compact": true,
+      "cozy": true
+    },
+    "models": {
+      "i18n": {
+        "type": "sap.ui.model.resource.ResourceModel",
+        "settings": {
+          "bundleName": "shipcorepro.i18n.i18n"
+        }
+      },
+      "Subcontracting": {
+        "type": "sap.ui.model.json.JSONModel",
+        "settings": {
+          "defaultBindingMode": "TwoWay"
+        },
+        "preload": false
+      },
+       "loginModel": {
+        "type": "sap.ui.model.json.JSONModel",
+        "settings": {
+          "defaultBindingMode": "TwoWay"
+        }
+      }
+    },
+    "resources": {
+      "css": [
+        {
+          "uri": "css/style.css"
+        }
+      ]
+    },
+    "routing": {
+      "config": {
+        "routerClass": "sap.m.routing.Router",
+        "controlAggregation": "pages",
+        "controlId": "app",
+        "transition": "slide",
+        "type": "View",
+        "viewType": "XML",
+        "path": "shipcorepro.view",
+        "async": true,
+        "viewPath": "shipcorepro.view"
+      },
+      "routes": [
+        {
+          "name": "FreightSubcontracting",
+          "pattern": "FreightSubcontracting",
+          "target": [
+            "TargetFreightSubcontracting"
+          ]
+        },
+        {
+          "name": "GlobalTrackandTrace",
+          "pattern": "GlobalTrackandTrace",
+          "target": [
+            "TargetGlobalTrackandTrace"
+          ]
+        }
+      ],
+      "targets": {
+        "TargetFreightSubcontracting": {
+          "id": "FreightSubcontracting",
+          "name": "FreightSubcontracting"
+        },
+        "TargetGlobalTrackandTrace": {
+          "id": "GlobalTrackandTrace",
+          "name": "GlobalTrackandTrace"
+        }
+      }
+    },
+    "rootView": {
+      "viewName": "shipcorepro.view.App",
+      "type": "XML",
+      "id": "App",
+      "async": true
+    }
+  },
+  "sap.cloud": {
+    "public": true,
+    "service": "shipcorepro"
+  }
+}

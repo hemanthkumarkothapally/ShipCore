@@ -1,0 +1,120 @@
+/* Enter your custom styles here */
+
+/* Enter your custom styles here */
+.mainiconclass{
+    background-color: #7eb9f4;
+    padding: 6px;
+    border-radius: 50%;
+}
+.gttTable .sapUiTableCell {
+    padding: 0.4rem 0.4rem;
+    font-size: 0.85rem;
+}
+.persoTable .sapUiTableCell {
+    padding: 0.4rem 0.4rem;
+    font-size: 0.85rem;
+}
+.sapUiTableHeaderCell {
+    background: #edefef;
+    font-weight: 600;
+    font-size: 0.80rem;
+}
+.buttonClass{
+
+  background-color: #0225cf;
+    border: 1px solid #0225cf;
+    padding: 1.2px;
+    border-radius: 10px;
+    margin-right: 1px;
+}
+.buttonClass2{
+  background-color: #C69400;
+    border: 1px solid #C69400;
+    padding: 1.2px;
+    border-radius: 10px;
+
+}
+.textClass{
+  font-weight: 430 !important;
+  color: #595a5b !important;
+  font-family: 'Times New Roman', Times, serif;
+}
+/* Carrier tag wrapper */
+.carrierTag {
+    display: inline-flex;
+    align-items: center;
+    padding: 4px 10px;
+    border-radius: 8px;
+    font-size: 0.875rem;
+    font-weight: 600;
+    background: #F7F7F7;
+    color: #333;
+    gap: 8px;
+}
+.FEDEX { background-color: #7C3AED; }
+.UPS    { background-color: #B7791F; }
+.DHL    { background-color: #C69400; }
+.XPOL   { background-color: #6B7280; }
+
+.EventsCard{
+  border: 1px solid #6d6f70;}
+.Iconstyle{
+    background-color: #d7d9db;
+    padding: 6px;
+    border-radius: 50%;
+}
+.statusClass{
+    border: 0.5px solid #6d6f70;
+    background-color: #f8e8c9;
+     padding: 2px;
+    border-radius: 5px;
+}
+
+/* Dialog overall */
+.trackingDialog .sapMDialogCont {
+  padding: 1.25rem 1.5rem 1rem 1.5rem;
+}
+
+/* subtitle under title */
+.dlgSubtitle {
+  color: #6b6f76;
+  margin-bottom: 1rem;
+  font-size: 0.95rem;
+}
+
+/* inputs row */
+.inputsRow .sapMLabel {
+  font-weight: 600;
+  margin-bottom: 0.25rem;
+}
+.inputsRow .sapMInput {
+  width: 100%;
+}
+
+/* center button spacing */
+.buttonRow {
+  margin: 1rem 0 1rem 0;
+}
+
+/* info box */
+.infoBox {
+  margin-top: 1rem;
+  border-radius: 8px;
+  background-color: #eef6ff;
+  padding: 1rem;
+  border: 1px solid #d7e8ff;
+}
+.infoTitle {
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+}
+.infoBullets > .sapMText {
+  margin-left: 0.6rem;
+  margin-top: 0.25rem;
+  display: block;
+  font-size: 0.95rem;
+}
+
+.tableclass{
+   border: 0.5px solid #595a5b;
+}
