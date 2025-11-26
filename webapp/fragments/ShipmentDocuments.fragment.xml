@@ -7,7 +7,7 @@
 contentWidth="600px"
     class="sapUiResponsiveContentPadding"
     draggable="false"
-    title="Shipment Documents">
+    title=" Shipment Documents">
     
       <!-- Header row with tracking and carrier -->
       <HBox justifyContent="Start" alignItems="Center" width="100%" >
@@ -32,7 +32,7 @@ contentWidth="600px"
           <Column hAlign="Center" minScreenWidth="Tablet" demandPopin="true">
             <Text text="Copies To Print"/>
           </Column>
-          <Column>
+          <Column demandPopin="false">
             <Text text="Doc Name"/>
           </Column>
           <Column>
